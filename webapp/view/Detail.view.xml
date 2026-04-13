@@ -1,0 +1,168 @@
+<mvc:View
+    controllerName="com.sap.headeritemui.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page title="Header Detail" class="sapUiContentPadding"  showNavButton="true"
+    navButtonPress=".onNavBack">
+
+        <content>
+
+           
+            <VBox width="100%">
+
+             
+                <VBox 
+                    width="100%" 
+                    style="max-width: 1000px; margin-left: 1rem; margin-right: auto;"
+                    class="sapUiResponsiveContentPadding">
+
+                 
+                    <Panel 
+                        headerText="Header Information" 
+                        class="sapUiMediumMarginBottom"
+                        expandable="true"
+                        expanded="true"
+                        backgroundDesign="Solid">
+
+                        <form:SimpleForm
+                            editable="{= ${appModel>/Mode} === 'Edit' }"
+                            layout="ResponsiveGridLayout"
+                            labelSpanL="3"
+                            labelSpanM="3"
+                            emptySpanL="3"
+                            emptySpanM="3"
+                            columnsL="1"
+                            columnsM="1"
+                            class="sapUiNoContentPadding">
+
+                            <Label text="ID" />
+                            <Text text="{appModel>/Header/ID}" class="sapUiSmallMarginBottom"/>
+
+                            <Label text="Status" />
+                            <Text text="{appModel>/Header/statusDesc}" class="sapUiSmallMarginBottom"/>
+
+                            <Label text="Comment" />
+                            <TextArea 
+                                value="{appModel>/Header/overallComments}" 
+                                rows="3"
+                                editable="{= ${appModel>/Mode} === 'Edit' }"
+                                width="100%"
+                                class="sapUiSmallMarginBottom"/>
+                        </form:SimpleForm>
+                    </Panel>
+
+                    <!-- Items Panel -->
+                    <Panel 
+                        headerText="Items" 
+                        class="sapUiMediumMarginBottom" 
+                        expandable="true"
+                        expanded="true"
+                        backgroundDesign="Solid">
+
+                        <Toolbar class="sapUiTinyMarginBottom">
+                            <ToolbarSpacer />
+                            <Button 
+                                icon="sap-icon://add"
+                                text="Add"
+                                press=".onAddItem"
+                                visible="{= ${appModel>/Mode} === 'Edit' }" />
+                            <Button 
+                                icon="sap-icon://delete"
+                                text="Delete"
+                                press=".onDeleteItem"
+                                visible="{= ${appModel>/Mode} === 'Edit' }" />
+                        </Toolbar>
+
+                        <Table
+                            id="itemTable"
+                            items="{appModel>/Items}"
+                            mode="MultiSelect"
+                            growing="true"
+                            fixedLayout="false"
+                            class="sapUiNoContentPadding">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Product Name"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Supplier Id"/>
+                                </Column>
+                                <Column>
+    <Text text="Supplier Name"/>
+</Column>
+                                <Column>
+                                    <Text text="Quantity"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Price"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Category"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input value="{appModel>productName}" editable="{= ${appModel>/Mode} === 'Edit' }" />
+                                        <Input
+    value="{appModel>supplierID}"
+    showValueHelp="true"
+    valueHelpRequest=".onSupplierValueHelp"
+    editable="{= ${appModel>/Mode} === 'Edit' }"
+    placeholder="Select Supplier ID"
+    />
+<Input
+    value="{appModel>supplierName}"
+    editable="false"
+    placeholder="Supplier Name"/>
+                                        <Input value="{appModel>quantity}" type="Number" editable="{= ${appModel>/Mode} === 'Edit' }" liveChange=".onNumberInputLiveChange"/>
+                                        <Input value="{appModel>price}" type="Number" editable="{= ${appModel>/Mode} === 'Edit' }" liveChange=".onNumberInputLiveChange"/>
+                                        <Input value="{appModel>category}" editable="{= ${appModel>/Mode} === 'Edit' }"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </Panel>
+
+                </VBox>
+            </VBox>
+
+        </content>
+
+        <!-- Footer -->
+        <footer>
+            <Toolbar design="Transparent" class="sapUiContentPadding">
+                <ToolbarSpacer />
+                <Button
+                    text="Edit"
+                    press=".onEdit"
+                    type="Emphasized"
+                    visible="{= ${appModel>/Mode} === 'Display' &amp;&amp; ${appModel>/Header/status_ID} === '01' }" />
+                <Button
+                    text="Save as Draft"
+                    type="Emphasized"
+                    press=".onSaveDraft"
+                    visible="{= ${appModel>/Mode} === 'Edit' }" />
+                <Button
+                    text="Submit"
+                    type="Accept"
+                    press=".onSubmit"
+                    
+                    visible="{= ${appModel>/Mode} === 'Edit' &amp;&amp; ${appModel>/Header/ID} !== '' }" />
+                <Button
+                    text="Cancel"
+                    type="Reject"
+                    press=".onCancel"
+                     />
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,18 @@
+<Dialog
+    xmlns="sap.m"
+    title="Select Supplier"
+    stretchOnPhone="true"
+    class="sapUiNoContentPadding">
+
+    <List
+        id="supplierList"
+        items="{supplierModel>/Suppliers}"
+        mode="SingleSelectMaster"
+        selectionChange=".onSupplierSelect">
+
+        <StandardListItem
+            title="{supplierModel>name}"
+            description="{supplierModel>ID}" />
+    </List>
+
+</Dialog>

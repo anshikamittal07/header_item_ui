@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Sat Apr 04 2026 16:38:57 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://0a3a7fc2trial-dev-header-item-capm-srv.cfapps.ap21.hana.ondemand.com/odata/v2/header-item-api",
+    "appName": "header_item_ui",
+    "appTitle": "Header Item App",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "com.sap",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.146.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.22.0",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

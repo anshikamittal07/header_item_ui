@@ -1,0 +1,152 @@
+<mvc:View
+    controllerName="com.sap.headeritemui.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.f"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    displayBlock="true">
+
+    <DynamicPage id="dynamicPage" fitContent="true">
+
+        <header>
+            <DynamicPageHeader>
+                <sfb:SmartFilterBar
+                    id="headerSmartFilterBar"
+                    entitySet="HeaderT"
+                    enableBasicSearch="true"
+                    basicSearchFieldName="ID"
+                    persistencyKey="HeaderSmartFilterPersistency">
+
+                    <sfb:controlConfiguration>
+                        <sfb:ControlConfiguration
+                            key="statusDesc"
+                            label="{i18n>Status}"
+                            visibleInAdvancedArea="true"
+                            index="0" />
+                        <sfb:ControlConfiguration
+                            key="createdBy"
+                            label="{i18n>CreatedBy}"
+                            visibleInAdvancedArea="true"
+                            index="1" />
+                        <sfb:ControlConfiguration
+                            key="createdAt"
+                            label="{i18n>CreatedOn}"
+                            visibleInAdvancedArea="true"
+                            index="2" />
+                    </sfb:controlConfiguration>
+
+                </sfb:SmartFilterBar>
+            </DynamicPageHeader>
+        </header>
+
+        <content>
+
+            <smartTable:SmartTable
+                id="headerSmartTable"
+                entitySet="HeaderT"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                initiallyVisibleFields=""                
+                useTablePersonalisation="true"
+                header="{i18n>HeaderRequests}"
+                showRowCount="true"
+                persistencyKey="HeaderSmartTable"
+                enableAutoBinding="true"
+                enableCopy="false"
+                smartFilterId="headerSmartFilterBar"
+                class="sapUiResponsiveContentPadding"
+                demandPopin="true">
+
+                <smartTable:customToolbar>
+                    <m:Toolbar>
+                        <m:ToolbarSpacer />
+                        <m:Button
+                            type="Emphasized"
+                            text="{i18n>Create}"
+                            press=".onCreateButtonPress" />
+                    </m:Toolbar>
+                </smartTable:customToolbar>
+
+                <m:Table
+                    mode="SingleSelectLeft"
+                    growing="true"
+                    growingThreshold="50"
+                    growingScrollToLoad="true">
+
+                    <m:columns>
+
+                        <m:Column id="colID">
+                            <m:customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"ID","leadingProperty":"ID","columnIndex":0}' />
+                            </m:customData>
+                            <m:Text text="ID" />
+                        </m:Column>
+
+                        <m:Column id="colStatus">
+                            <m:customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"statusDesc","leadingProperty":"statusDesc","columnIndex":1}' />
+                            </m:customData>
+                            <m:Text text="Status" />
+                        </m:Column>
+
+                        <m:Column id="colCreatedBy">
+                            <m:customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"createdBy","leadingProperty":"createdBy","columnIndex":2}' />
+                            </m:customData>
+                            <m:Text text="CreatedBy" />
+                        </m:Column>
+
+                        <m:Column id="colCreatedAt">
+                            <m:customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"createdAt","leadingProperty":"createdAt","columnIndex":3}' />
+                            </m:customData>
+                            <m:Text text="CreatedOn" />
+                        </m:Column>
+                         <m:Column id="comments">
+                            <m:customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"overallComments","leadingProperty":"overallComments","columnIndex":4}' />
+                            </m:customData>
+                            <m:Text text="Comments" />
+                        </m:Column>
+
+                    </m:columns>
+
+                    <m:items>
+                        <m:ColumnListItem
+                            type="Navigation"
+                            press=".onListItemPress">
+
+                            <m:cells>
+                                <m:Text text="{ID}" />
+                                <m:Text text="{statusDesc}" />
+                                <m:Text text="{createdBy}" />
+                                <m:Text text="{createdAt}" />
+                                 <m:Text text="{overallComments}" />
+                            </m:cells>
+
+                        </m:ColumnListItem>
+                    </m:items>
+
+                </m:Table>
+                <smartTable:layoutData>
+                    <m:FlexItemData growFactor="1" baseSize="0%" />
+                </smartTable:layoutData>
+
+            </smartTable:SmartTable>
+
+        </content>
+
+    </DynamicPage>
+</mvc:View>
